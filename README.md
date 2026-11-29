@@ -40,7 +40,7 @@ defaultsManager is a native macOS app for browsing, editing, backing up, and res
 | | |
 |---|---|
 | **macOS** | 14.0 (Sonoma) or later |
-| **Architecture** | Apple Silicon only |
+| **Architecture** | Universal (Apple Silicon and Intel) |
 
 ---
 
@@ -61,7 +61,7 @@ defaultsManager is a native macOS app for browsing, editing, backing up, and res
 
 ### Prebuilt DMG
 
-A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/defaultsManager/releases/latest) page as `defaultsManager.dmg` (ad-hoc signed, Apple Silicon only). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
+A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/defaultsManager/releases/latest) page as `defaultsManager.dmg` (ad-hoc signed, universal: Apple Silicon and Intel). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/defaultsManager.app
