@@ -3,6 +3,7 @@
 //  defaultsManager
 //
 
+import AboutKit
 import SwiftUI
 
 enum AppStorageKey {
@@ -42,6 +43,7 @@ struct defaultsManagerApp: App {
                     NotificationCenter.default.post(name: .showSafetyNotice, object: nil)
                 }
             }
+            AboutCommands(configuration: .app)
         }
     }
 }
