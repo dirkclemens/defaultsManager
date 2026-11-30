@@ -26,7 +26,7 @@ struct ChangedView: View {
         }
         .navigationTitle("Changed This Session")
         .navigationSubtitle(sessionStore.changes.isEmpty ? "" :
-            "\(sessionStore.changes.count) setting\(sessionStore.changes.count == 1 ? "" : "s") changed")
+            String(localized: "\(sessionStore.changes.count) settings changed"))
     }
 }
 
@@ -77,7 +77,7 @@ struct CategoryBadge: View {
     var color: Color = .accentColor
 
     var body: some View {
-        Text(category)
+        Text(LocalizedStringKey(category))
             .font(.system(size: 9, weight: .medium))
             .padding(.horizontal, 5)
             .padding(.vertical, 2)

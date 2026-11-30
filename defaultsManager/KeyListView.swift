@@ -36,7 +36,7 @@ struct KeyListView: View {
                 }
             }
         }
-        .navigationTitle(isGlobalSearch ? "Search Results" : (category ?? ""))
+        .navigationTitle(isGlobalSearch ? String(localized: "Search Results") : String(localized: String.LocalizationValue(category ?? "")))
         .navigationSubtitle("\(filtered.count) of \(totalCount) settings")
     }
 }

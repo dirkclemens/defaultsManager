@@ -87,7 +87,7 @@ struct DetailView: View {
                         .font(.title3)
                 }
                 .buttonStyle(.borderless)
-                .help(favoritesStore.isFavorite(entry) ? "Remove from Favorites" : "Add to Favorites")
+                .help(favoritesStore.isFavorite(entry) ? Text("Remove from Favorites") : Text("Add to Favorites"))
 
                 // Open in System Settings button
                 if let settingsURL = SettingsURLResolver.url(for: entry) {
@@ -112,7 +112,7 @@ struct DetailView: View {
                             }
                         }
                     } label: {
-                        Label("\(sources.count) source\(sources.count == 1 ? "" : "s")", systemImage: "safari")
+                        Label("\(sources.count) sources", systemImage: "safari")
                             .font(.caption)
                     }
                     .menuStyle(.borderlessButton)
@@ -350,7 +350,7 @@ struct DetailView: View {
                     Task {
                         await backupManager.backup(entry: entry)
                         isBusy = false
-                        setStatus("Backed up successfully.", isError: false)
+                        setStatus(String(localized: "Backed up successfully."), isError: false)
                     }
                 }
                 .buttonStyle(.bordered)
@@ -450,8 +450,8 @@ struct DetailView: View {
 
     private var bannerMessage: String {
         switch pendingRestartAction {
-        case .killProcess(let name): return "The change will take effect after \(name) restarts."
-        case .logout:                return "Log out and log back in for this change to take effect."
+        case .killProcess(let name): return String(localized: "The change will take effect after \(name) restarts.")
+        case .logout:                return String(localized: "Log out and log back in for this change to take effect.")
         case .none:                  return ""
         }
     }
@@ -506,7 +506,7 @@ struct DetailView: View {
                 try await Task.detached(priority: .userInitiated) {
                     try ApplyManager.write(domain: entry.domain, key: entry.key, value: value, type: entry.type)
                 }.value
-                setStatus("Applied successfully.", isError: false)
+                setStatus(String(localized: "Applied successfully."), isError: false)
                 sessionStore.record(entry: entry, oldValue: before, newValue: value)
                 loadCurrentValue()
                 let action = RestartActionResolver.action(for: entry)
@@ -528,7 +528,7 @@ struct DetailView: View {
                 let restored = await Task.detached(priority: .userInitiated) {
                     ApplyManager.readCurrentValue(domain: entry.domain, key: entry.key)
                 }.value
-                setStatus("Restored successfully.", isError: false)
+                setStatus(String(localized: "Restored successfully."), isError: false)
                 sessionStore.record(entry: entry, oldValue: before,
                                     newValue: Self.normalise(restored ?? entry.value, for: entry.type))
                 loadCurrentValue()

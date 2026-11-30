@@ -46,7 +46,7 @@ class DefaultsStore: ObservableObject {
                 let url = try Self.prepareUserFile()
                 decoded = try JSONDecoder().decode([DefaultEntry].self, from: Data(contentsOf: url))
             } catch {
-                loadError = "Failed to load \(Self.userFileURL.path):\n\(Self.describe(error))\n\nShowing the built-in settings instead. Fix the file and use Reload."
+                loadError = String(localized: "Failed to load \(Self.userFileURL.path):\n\(Self.describe(error))\n\nShowing the built-in settings instead. Fix the file and use Reload.")
                 // Fall back to the bundled list so the app stays usable.
                 if let bundleURL = Bundle.main.url(forResource: "macos-defaults", withExtension: "json"),
                    let data = try? Data(contentsOf: bundleURL) {
@@ -170,9 +170,9 @@ class DefaultsStore: ObservableObject {
         }
         switch decodingError {
         case .dataCorrupted(let ctx):
-            return "Invalid JSON: \(ctx.underlyingError?.localizedDescription ?? ctx.debugDescription)"
+            return String(localized: "Invalid JSON: \(ctx.underlyingError?.localizedDescription ?? ctx.debugDescription)")
         case .keyNotFound(let key, let ctx):
-            return "Missing field '\(key.stringValue)' at \(path(ctx))"
+            return String(localized: "Missing field '\(key.stringValue)' at \(path(ctx))")
         case .typeMismatch(_, let ctx), .valueNotFound(_, let ctx):
             return "\(ctx.debugDescription) at \(path(ctx))"
         @unknown default:

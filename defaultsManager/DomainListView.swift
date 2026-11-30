@@ -59,14 +59,17 @@ struct DomainListView: View {
 
             // MARK: Category list
             Section("Categories") {
-                ForEach(store.categories, id: \.self) { category in
+                ForEach(store.categories.sorted {
+                    String(localized: String.LocalizationValue($0))
+                        .localizedStandardCompare(String(localized: String.LocalizationValue($1))) == .orderedAscending
+                }, id: \.self) { category in
                     HStack(spacing: 10) {
                         Image(systemName: icon(for: category))
                             .foregroundStyle(color(for: category))
                             .imageScale(.medium)
                             .frame(width: 20)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(category)
+                            Text(LocalizedStringKey(category))
                                 .font(.body)
                             Text("\(store.entries(for: category).count) settings")
                                 .font(.caption2)

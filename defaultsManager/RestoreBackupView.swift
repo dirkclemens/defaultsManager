@@ -58,7 +58,7 @@ struct RestoreBackupView: View {
         } message: { backup in
             Text("Backup from \(backup.createdAt.formatted(date: .long, time: .standard))")
         }
-        .alert(outcome.map { $0.errors.isEmpty ? "Restore Complete" : "Restore Completed with Warnings" } ?? "",
+        .alert(outcome.map { $0.errors.isEmpty ? String(localized: "Restore Complete") : String(localized: "Restore Completed with Warnings") } ?? "",
                isPresented: Binding(get: { outcome != nil }, set: { if !$0 { outcome = nil } }),
                presenting: outcome) { result in
             if !result.restartTargets.isEmpty {
@@ -125,7 +125,7 @@ struct RestoreBackupView: View {
         } else {
             VStack(spacing: 0) {
                 HStack {
-                    Text("\(changes.count) setting\(changes.count == 1 ? "" : "s") differ from this backup")
+                    Text("\(changes.count) settings differ from this backup")
                         .font(.headline)
                     Spacer()
                     Button("Select All") { selectedIDs = Set(changes.map(\.id)) }
@@ -205,7 +205,7 @@ struct RestoreBackupView: View {
             if isRestoring { ProgressView().controlSize(.small) }
             Button("Cancel", role: .cancel) { dismiss() }
                 .keyboardShortcut(.cancelAction)
-            Button("Restore \(selectedIDs.count) Setting\(selectedIDs.count == 1 ? "" : "s")") { restore() }
+            Button("Restore \(selectedIDs.count) Settings") { restore() }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
                 .disabled(selectedIDs.isEmpty || isRestoring || isComparing)
@@ -259,15 +259,15 @@ struct RestoreBackupView: View {
     }
 
     private func outcomeMessage(_ result: RestoreOutcome) -> String {
-        var parts = ["Restored \(result.restored) setting\(result.restored == 1 ? "" : "s")."]
+        var parts = [String(localized: "Restored \(result.restored) settings.")]
         if !result.restartTargets.isEmpty {
-            parts.append("Some changes take effect after restarting \(result.restartTargets.joined(separator: ", ")).")
+            parts.append(String(localized: "Some changes take effect after restarting \(result.restartTargets.joined(separator: ", "))."))
         }
         if result.needsLogout {
-            parts.append("Some changes take effect after logging out and back in.")
+            parts.append(String(localized: "Some changes take effect after logging out and back in."))
         }
         if !result.errors.isEmpty {
-            parts.append("Failed:\n" + result.errors.joined(separator: "\n"))
+            parts.append(String(localized: "Failed:") + "\n" + result.errors.joined(separator: "\n"))
         }
         return parts.joined(separator: "\n\n")
     }
@@ -281,7 +281,7 @@ struct RestoreBackupView: View {
             try backupManager.trash(backup)
             if selectedBackup == backup { selectedBackup = backupManager.domainBackups.first }
         } catch {
-            warnings = ["Could not move backup to the Trash: \(error.localizedDescription)"]
+            warnings = [String(localized: "Could not move backup to the Trash: \(error.localizedDescription)")]
         }
     }
 }

@@ -38,7 +38,7 @@ struct FavoritesView: View {
         }
         .navigationTitle("Favorites")
         .navigationSubtitle(favorites.isEmpty ? "" :
-            "\(favorites.count) favorite\(favorites.count == 1 ? "" : "s")")
+            String(localized: "\(favorites.count) favorites"))
         .toolbar {
             if !favorites.isEmpty {
                 ToolbarItem(placement: .primaryAction) {

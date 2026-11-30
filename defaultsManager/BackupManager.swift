@@ -368,7 +368,7 @@ class BackupManager: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .noBackupFound(let d, let k):
-                return "No backup found for '\(k)' in domain '\(d)'."
+                return String(localized: "No backup found for '\(k)' in domain '\(d)'.")
             }
         }
     }

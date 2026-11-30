@@ -129,7 +129,7 @@ struct ContentView: View {
                     VStack(spacing: 16) {
                         ProgressView()
                             .scaleEffect(1.4)
-                        Text(isWorking ? workingMessage : "Loading…")
+                        Text(isWorking ? workingMessage : String(localized: "Loading…"))
                             .font(.headline)
                     }
                     .padding(32)
@@ -187,7 +187,7 @@ struct ContentView: View {
 
     private func backupAll() {
         let keysByDomain = Dictionary(grouping: store.entries, by: \.domain).mapValues { $0.map(\.key) }
-        workingMessage = "Backing up \(keysByDomain.count) domains…"
+        workingMessage = String(localized: "Backing up \(keysByDomain.count) domains…")
         isWorking = true
         Task {
             let result = await Task.detached(priority: .userInitiated) {
@@ -196,13 +196,13 @@ struct ContentView: View {
             backupManager.reloadDomainBackups()
             isWorking = false
 
-            let skipped = result.errors.isEmpty ? "" : "\n\nSkipped:\n" + result.errors.joined(separator: "\n")
+            let skipped = result.errors.isEmpty ? "" : "\n\n" + String(localized: "Skipped:") + "\n" + result.errors.joined(separator: "\n")
             if let backup = result.backup {
-                alertTitle = result.errors.isEmpty ? "Backup Complete" : "Backup Completed with Warnings"
-                alertMessage = "Saved \(backup.manifest.domains.count) domains to:\n\(backup.folder.path)\n\nEarlier backups are kept — choose one under Restore…" + skipped
+                alertTitle = result.errors.isEmpty ? String(localized: "Backup Complete") : String(localized: "Backup Completed with Warnings")
+                alertMessage = String(localized: "Saved \(backup.manifest.domains.count) domains to:\n\(backup.folder.path)\n\nEarlier backups are kept — choose one under Restore…") + skipped
             } else {
-                alertTitle = "Backup Failed"
-                alertMessage = "No domain could be exported." + skipped
+                alertTitle = String(localized: "Backup Failed")
+                alertMessage = String(localized: "No domain could be exported.") + skipped
             }
             showAlert = true
         }

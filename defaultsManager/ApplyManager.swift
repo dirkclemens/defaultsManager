@@ -17,9 +17,9 @@ nonisolated enum ApplyManager {
         var errorDescription: String? {
             switch self {
             case .unsupportedType(let t):
-                return "Cannot write value of type '\(t.rawValue)' — edit not supported."
+                return String(localized: "Cannot write value of type '\(t.rawValue)' — edit not supported.")
             case .needsFullDiskAccess(let domain):
-                return "'\(domain)' runs in a sandbox container. defaultsManager needs Full Disk Access to modify its preferences."
+                return String(localized: "'\(domain)' runs in a sandbox container. defaultsManager needs Full Disk Access to modify its preferences.")
             case .invalidValue(let value, let type):
                 switch type {
                 case .bool:    return "'\(value)' is not a valid boolean — use true or false."
