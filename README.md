@@ -32,6 +32,7 @@ defaultsManager is a native macOS app for browsing, editing, backing up, and res
 - **System Settings deep links** — jump directly to the related preference pane
 - **Source links** — each entry links to the community source where it was documented
 - **Editable database** — the settings database is a plain JSON file stored in `~/Library/Application Support/defaultsManager/`. Add your own entries or modify existing ones; the app merges updates from new app versions without overwriting your customisations.
+- Updates itself: a new release is downloaded, checked and installed on restart (also via “Check for Updates…”)
 
 ---
 

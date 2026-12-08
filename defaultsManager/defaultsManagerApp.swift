@@ -5,6 +5,7 @@
 
 import AboutKit
 import SwiftUI
+import UpdateKit
 
 enum AppStorageKey {
     static let hideLaunchWarning = "hideLaunchWarning"
@@ -23,7 +24,7 @@ struct defaultsManagerApp: App {
     @StateObject private var favoritesStore = FavoritesStore()
 
     init() {
-        UpdateChecker.checkForUpdate()
+        Updater.shared.start(.app)
     }
 
     var body: some Scene {
@@ -44,6 +45,7 @@ struct defaultsManagerApp: App {
                 }
             }
             AboutCommands(configuration: .app)
+            UpdateCommands()
         }
     }
 }
